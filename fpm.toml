@@ -1,0 +1,28 @@
+# fpm manifest for the Fortran implementation of PRIMA.
+#
+# fortran/ also contains the classical versions, examples and tests, which
+# define the same module names. fpm cannot exclude directories, so the
+# library sources are exposed through the directory symlinks in fpm/src.
+# The PRIMA sources themselves are not modified.
+name = "prima"
+license = "BSD-3-Clause"
+author = "Zaikun Zhang"
+copyright = "Copyright (c) 2020--2026, Zaikun ZHANG"
+description = "Reference implementation of Powell's derivative-free optimization methods: COBYLA, UOBYQA, NEWUOA, BOBYQA and LINCOA"
+homepage = "https://github.com/libprima/prima"
+
+[library]
+source-dir = "fpm/src"
+include-dir = ["fortran/common"]
+
+[build]
+auto-executables = false
+auto-tests = false
+auto-examples = false
+
+[install]
+library = true
+
+[preprocess]
+[preprocess.cpp]
+suffixes = ["F90"]
